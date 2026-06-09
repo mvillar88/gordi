@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gordi & Tincho ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pink: #c06080; --pink-light: #f4a7b9; --pink-pale: #fcd5de;
+    --pink-border: #f0b0c0; --text: #1a1a1a; --text-sec: #555;
+    --text-ter: #999; --bg: #fff; --bg-sec: #f7f4f2;
+    --border: rgba(0,0,0,0.08); --radius: 14px;
+  }
+  body { font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--text); background: var(--bg); max-width: 680px; margin: 0 auto; }
+
+  /* HERO */
+  .hero { min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 2rem 3.5rem; position: relative; overflow: hidden; }
+  .petals { position: absolute; inset: 0; pointer-events: none; }
+  .petal { position: absolute; width: 6px; height: 10px; border-radius: 50% 50% 50% 0; opacity: 0; animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.75; } 100% { transform: translateY(500px) rotate(360deg); opacity: 0; } }
+  .date-badge { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink); opacity: 0.8; margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 7vw, 4rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.2rem; }
+  .hero-title em { font-style: italic; color: var(--pink); }
+  .hero-sub { font-size: 15px; color: var(--text-sec); max-width: 380px; line-height: 1.8; }
+  .heart-divider { display: flex; align-items: center; gap: 12px; margin: 2rem auto 0; color: var(--pink); font-size: 1.1rem; }
+  .heart-divider::before, .heart-divider::after { content: ''; display: block; width: 60px; height: 0.5px; background: var(--pink); opacity: 0.35; }
+
+  /* STATS */
+  .stats-band { background: var(--bg-sec); padding: 2.5rem 2rem; }
+  .stats-band-inner { max-width: 600px; margin: 0 auto; }
+  .section-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--pink); opacity: 0.7; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 300; margin-bottom: 1.5rem; line-height: 1.2; }
+  .section-title em { font-style: italic; color: var(--pink); }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+  .stat-card { background: #fff; border-radius: var(--radius); padding: 1.25rem 1rem; text-align: center; border: 0.5px solid var(--border); }
+  .stat-icon { font-size: 1.3rem; color: var(--pink); margin-bottom: 0.4rem; }
+  .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1; margin-bottom: 4px; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text-sec); line-height: 1.4; }
+  .first-msg-card { border: 0.5px solid var(--pink-border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; background: #fff; }
+  .first-msg-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); opacity: 0.7; margin-bottom: 8px; }
+  .first-msg-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; margin-bottom: 4px; }
+  .first-msg-sub { font-size: 12px; color: var(--text-ter); }
+  .bar-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sec); margin-bottom: 6px; }
+  .bar-row strong { color: var(--text); font-weight: 400; }
+  .bar-track { background: var(--border); border-radius: 999px; height: 5px; overflow: hidden; margin-bottom: 6px; }
+  .bar-fill-t { height: 100%; border-radius: 999px; background: var(--pink); width: 53.8%; }
+  .bar-fill-g { height: 100%; border-radius: 999px; background: var(--pink-light); width: 46.2%; margin-left: auto; }
+  .bar-pct { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-ter); }
+
+  /* SECTIONS */
+  .section { padding: 2.5rem 2rem; max-width: 600px; margin: 0 auto; }
+  .sep { width: 100%; height: 0.5px; background: var(--border); }
+  .prose { font-size: 15px; line-height: 1.85; color: var(--text-sec); }
+  .prose + .prose { margin-top: 1rem; }
+  .prose strong { font-family: 'Cormorant Garamond', serif; font-size: 1.05em; font-weight: 400; font-style: italic; color: var(--text); }
+
+  /* BUBBLES */
+  .chat { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 8px; }
+  .msg { display: flex; align-items: flex-end; gap: 8px; }
+  .msg.right { flex-direction: row-reverse; }
+  .bubble { max-width: 70%; padding: 10px 14px; border-radius: 18px; font-size: 14px; line-height: 1.6; }
+  .bubble.left { background: var(--bg-sec); border-bottom-left-radius: 4px; color: var(--text); }
+  .bubble.right { background: #f9dce5; border-bottom-right-radius: 4px; color: #6b2040; }
+  .msg-time { font-size: 10px; color: var(--text-ter); margin-bottom: 2px; }
+
+  /* TATTOO */
+  .tattoo-card { border: 0.5px solid var(--pink-border); border-radius: var(--radius); padding: 1.75rem 1.5rem; text-align: center; margin: 1.5rem 0; background: #fff; }
+  .tattoo-heart { font-size: 2.8rem; color: var(--pink); display: block; margin-bottom: 0.5rem; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  .tattoo-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: var(--text-sec); }
+  .tattoo-sub { font-size: 11px; color: var(--text-ter); margin-top: 4px; }
+
+  /* LOVE QUOTE CARD */
+  .love-card { border-left: 2px solid var(--pink); padding: 1rem 1.25rem; margin: 1.5rem 0; background: #fff9fb; border-radius: 0 var(--radius) var(--radius) 0; }
+  .love-card p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; line-height: 1.6; color: var(--text); }
+  .love-card span { font-size: 11px; color: var(--text-ter); display: block; margin-top: 6px; }
+
+  /* TIMELINE */
+  .timeline { margin-top: 1.5rem; }
+  .tl-item { display: flex; gap: 1rem; padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
+  .tl-item:last-child { border: none; }
+  .tl-dot { width: 8px; min-width: 8px; height: 8px; border-radius: 50%; background: var(--pink); opacity: 0.65; margin-top: 5px; }
+  .tl-date { font-size: 11px; color: var(--pink); letter-spacing: 0.08em; margin-bottom: 2px; opacity: 0.8; }
+  .tl-text { font-size: 14px; color: var(--text-sec); line-height: 1.6; }
+
+  /* CLOSER */
+  .closer { text-align: center; padding: 3.5rem 2rem 5rem; }
+  .closer-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 300; font-style: italic; line-height: 1.4; margin-bottom: 0.75rem; }
+  .closer-attr { font-size: 12px; color: var(--text-ter); }
+  .closer-hearts { margin-top: 2rem; color: var(--pink); font-size: 1.3rem; letter-spacing: 0.35em; }
+  .closer-footer { margin-top: 1.5rem; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-ter); line-height: 2; }
+
+  @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr 1fr; } .stats-grid .stat-card:last-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="petals" id="petals"></div>
+  <div class="date-badge">11 de agosto de 2024</div>
+  <h1 class="hero-title">Desde ese primer<br><em>"buen día"</em></h1>
+  <p class="hero-sub">No hay fórmulas para esto. Solo dos personas que un día empezaron a hablar de todo — y no pararon más.</p>
+  <div class="heart-divider">♡</div>
+</div>
+
+<div class="sep"></div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-band-inner">
+    <div class="section-label">En números</div>
+    <h2 class="section-title">Nuestra <em>historia</em></h2>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">♡</div>
+        <div class="stat-number" id="cnt-days">0</div>
+        <div class="stat-label">días desde el primer mensaje</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✉</div>
+        <div class="stat-number" id="cnt-msgs">0</div>
+        <div class="stat-label">mensajes intercambiados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">♥</div>
+        <div class="stat-number" id="cnt-love">0</div>
+        <div class="stat-label">veces que se dijeron "te amo"</div>
+      </div>
+    </div>
+
+    <div class="first-msg-card">
+      <div class="first-msg-label">Primer momento</div>
+      <div class="first-msg-text">"Escúchame, mañana si sale todo bien te invito empanadas de noche, ¿querés?"</div>
+      <div class="first-msg-sub">Gordi — 13 de agosto de 2024, 23:12hs</div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div class="bar-row">
+        <span>Tincho <strong>51.653</strong></span>
+        <span>Gordi <strong>44.386</strong></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill-t"></div></div>
+      <div class="bar-track"><div class="bar-fill-g"></div></div>
+      <div class="bar-pct"><span>54%</span><span>46%</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- EL PRINCIPIO -->
+<div class="section">
+  <div class="section-label">El principio</div>
+  <h2 class="section-title">Así empezó <em>todo</em></h2>
+  <p class="prose">Los primeros mensajes fueron de cosas concretas — ubicaciones, horarios, "estoy bajando". Pero entre esas coordenadas cotidianas empezó a asomarse algo más. Charlas de madrugada sobre el trabajo, el miedo a fallar, la ansiedad, las cosas que uno no le dice a cualquiera.</p>
+  <div class="chat">
+    <div class="msg left"><div><div class="msg-time">13 ago 2024 — 22:20</div><div class="bubble left">Frena la cabecita. Que sea tu problema mañana.</div></div></div>
+    <div class="msg right"><div><div class="msg-time">22:22</div><div class="bubble right">Si 🙏</div></div></div>
+    <div class="msg left"><div><div class="bubble left">Ponete a hacer algo que te saque 💙</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- LAS EMPANADAS -->
+<div class="section">
+  <div class="section-label">14 de agosto de 2024</div>
+  <h2 class="section-title">La primera <em>noche juntos</em></h2>
+  <p class="prose">Ella lo invitó a comer empanadas después de un día complicado. Él fue al gym primero, le avisó que llegaría a las 8:40 con todo calculado al minuto, y ella le respondió <strong>"Voy a pensar si te dejo subir. Capaz que llegas y te hago volverte."</strong> Él subió. Y se quedó hasta casi la medianoche.</p>
+  <div class="chat">
+    <div class="msg left"><div><div class="msg-time">23:42</div><div class="bubble left">Avísame cuando llegues 🤍</div></div></div>
+    <div class="msg right"><div><div class="msg-time">23:44</div><div class="bubble right">Estoy caminando ya. Vine despacio igual.</div></div></div>
+    <div class="msg left"><div><div class="msg-time">00:03</div><div class="bubble left">Bueno descansas! Hoy sí 🤍🤍🤍</div></div></div>
+    <div class="msg right"><div><div class="msg-time">00:05</div><div class="bubble right">Bss</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- EL TATUAJE -->
+<div class="section">
+  <div class="section-label">20 de agosto de 2024</div>
+  <h2 class="section-title">Llevarte <em>en la piel</em></h2>
+  <p class="prose">Un día cualquiera le mandó una foto sin previo aviso. Era su brazo recién tatuado — un corazón relleno.</p>
+  <div class="tattoo-card">
+    <span class="tattoo-heart">♥</span>
+    <p class="tattoo-quote">"Mira, este es tu corazón"</p>
+    <p class="tattoo-sub">— Tincho, 20 de agosto de 2024, 8:13hs</p>
+  </div>
+  <div class="chat">
+    <div class="msg left"><div><div class="bubble left">😍😍😍😍 ¡Qué lindo!!! 🤍</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- 2025 -->
+<div class="section">
+  <div class="section-label">2025 — el año entero</div>
+  <h2 class="section-title">60.360 mensajes<br><em>en un año</em></h2>
+  <p class="prose">El 2025 fue el año en que todo se asentó. Viajes, días difíciles, proyectos compartidos, noches largas. 60.000 mensajes que dicen que dos personas eligieron contarse todo, todos los días.</p>
+
+  <div class="love-card">
+    <p>"lo se mi amor!!! sos tan pero tan hermosa, te amo tanto te juro!!!"</p>
+    <span>Tincho — 9 de febrero de 2025</span>
+  </div>
+
+  <div class="love-card">
+    <p>"Te quiero gordi, cada día un poquito más ☺️"</p>
+    <span>Gordi — 27 de septiembre de 2025</span>
+  </div>
+
+  <div class="love-card">
+    <p>"Viniste a dar vuelta mi mundo con tu amor"</p>
+    <span>Tincho — 1 de diciembre de 2025</span>
+  </div>
+
+  <div class="chat" style="margin-top:1.5rem;">
+    <div class="msg left"><div><div class="msg-time">1 dic 2025 — 09:06</div><div class="bubble left">Te amoooooo</div></div></div>
+    <div class="msg right"><div><div class="msg-time">09:06</div><div class="bubble right">Mi amor. Gracias por regalarme este hermoso finde</div></div></div>
+    <div class="msg left"><div><div class="bubble left">Me haces feliz. Muy feliz.</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- AÑO NUEVO -->
+<div class="section">
+  <div class="section-label">31 de diciembre de 2025</div>
+  <h2 class="section-title">El día más <em>hablado</em></h2>
+  <p class="prose">El 31 de diciembre de 2025 fue el día con más mensajes de toda la historia: <strong>1.089 en un solo día</strong>. Entraron juntos al año nuevo.</p>
+  <div class="chat">
+    <div class="msg right"><div><div class="msg-time">00:00 — 1 ene 2026</div><div class="bubble right">Feliz año Gor 🥂</div></div></div>
+    <div class="msg right"><div><div class="bubble right">Te amo</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- 2026 -->
+<div class="section">
+  <div class="section-label">2026 — hasta hoy</div>
+  <h2 class="section-title">Siguen <em>hablando</em></h2>
+  <p class="prose">Ya van 28.000 mensajes en lo que va del 2026. Cada mañana un "buen día amor", cada noche una charla larga. No pararon. No paran.</p>
+
+  <div class="love-card">
+    <p>"Tú sabes que te amo muchísimo muchísimo????"</p>
+    <span>Gordi — 1 de abril de 2026</span>
+  </div>
+
+  <div class="love-card">
+    <p>"te amo amor, yo ya me estoy poniendo a trabajar"</p>
+    <span>Tincho — 2 de febrero de 2026</span>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- TIMELINE -->
+<div class="section">
+  <div class="section-label">Momentos</div>
+  <h2 class="section-title">Una <em>línea de tiempo</em></h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">11 agosto 2024</div><div class="tl-text">Los primeros mensajes. Coordenadas, una feria, "voy caminando". El principio de todo.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">14 agosto 2024</div><div class="tl-text">Primera noche juntos. Empanadas, charla hasta la medianoche, "bss" al despedirse.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">20 agosto 2024</div><div class="tl-text">"Mira, este es tu corazón." Ella con cuatro emojis de corazón.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">9 febrero 2025</div><div class="tl-text">Primera vez que aparece el "te amo" completo, con todo el peso que tiene.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">1 diciembre 2025</div><div class="tl-text">"Viniste a dar vuelta mi mundo con tu amor." Ella le dice que la hace muy feliz.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">31 diciembre 2025</div><div class="tl-text">1.089 mensajes en un solo día. El más hablado de toda la historia. Entraron juntos al año nuevo.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">1 abril 2026</div><div class="tl-text">"Tú sabes que te amo muchísimo muchísimo????" — y él sabe.</div></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-date">9 junio 2026</div><div class="tl-text">667 días después del primer mensaje. Siguen hablando. Hoy también.</div></div></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- CLOSER -->
+<div class="closer">
+  <p class="closer-quote">"Viniste a dar vuelta<br>mi mundo con tu amor."</p>
+  <p class="closer-attr">— Tincho, 1 de diciembre de 2025</p>
+  <div class="closer-hearts">♡ ♡ ♡</div>
+  <p class="closer-footer">667 días · 96.039 mensajes · 625 "te amo"<br>hecho con los mensajes reales de Tincho y Gordi</p>
+</div>
+
+<script>
+  // Petals
+  const container = document.getElementById('petals');
+  const colors = ['#f4a7b9','#f9c8d4','#e8a0b0','#fcd5de','#f0b8c6'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.animationDuration = (4 + Math.random() * 5) + 's';
+    p.style.animationDelay = (Math.random() * 7) + 's';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+    container.appendChild(p);
+  }
+
+  // Counter animation
+  function animateCount(id, target, duration, useLocale) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(ease * target);
+      el.textContent = useLocale ? val.toLocaleString('es-UY') : val;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      animateCount('cnt-days', 667, 1800, false);
+      animateCount('cnt-msgs', 96039, 2200, true);
+      animateCount('cnt-love', 625, 1600, false);
+    }, 400);
+  });
+</script>
+</body>
+</html>
